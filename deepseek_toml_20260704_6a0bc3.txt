@@ -1,0 +1,15 @@
+[package]
+name = "lumion-core"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+sha3 = "0.10"
+secp256k1 = { version = "0.27", features = ["global-context", "recovery"] }
+rand = "0.8"
+serde = { version = "1.0", features = ["derive"] }
+bincode = "1.3"
+rocksdb = "0.21"
+hex = "0.4"
+thiserror = "1.0"
+tracing = "0.1"

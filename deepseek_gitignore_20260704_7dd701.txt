@@ -1,0 +1,43 @@
+# Rust
+/target/
+**/*.rs.bk
+*.pdb
+*.dll
+*.so
+*.dylib
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# Data
+/data/
+*.db
+*.log
+*.pid
+
+# Environment
+.env
+.env.local
+
+# Build artifacts
+*.o
+*.a
+*.exe
+*.out
+*.app
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Dependencies
+**/node_modules/
+**/package-lock.json
+
+# Coverage
+*.prof
+*.profraw

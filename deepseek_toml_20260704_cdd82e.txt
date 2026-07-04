@@ -1,0 +1,11 @@
+[package]
+name = "lumion-consensus"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+lumion-core = { path = "../core" }
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+tracing = "0.1"
+rand = "0.8"

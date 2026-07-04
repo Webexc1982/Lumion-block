@@ -1,0 +1,101 @@
+lumion-blockchain/
+├── .env.example
+├── .gitignore
+├── Cargo.toml
+├── rust-toolchain.toml
+├── README.md
+├── LICENSE
+├── node/
+│   ├── Cargo.toml
+│   └── src/
+│       ├── main.rs
+│       ├── blockchain/
+│       │   ├── mod.rs
+│       │   ├── block.rs
+│       │   ├── transaction.rs
+│       │   ├── merkle.rs
+│       │   ├── genesis.rs
+│       │   └── chain.rs
+│       ├── consensus/
+│       │   ├── mod.rs
+│       │   ├── pos.rs
+│       │   ├── validator.rs
+│       │   ├── staking.rs
+│       │   ├── slashing.rs
+│       │   └── epoch.rs
+│       ├── network/
+│       │   ├── mod.rs
+│       │   ├── p2p.rs
+│       │   ├── discovery.rs
+│       │   ├── sync.rs
+│       │   └── messages.rs
+│       ├── storage/
+│       │   ├── mod.rs
+│       │   ├── database.rs
+│       │   ├── state.rs
+│       │   └── index.rs
+│       ├── crypto/
+│       │   ├── mod.rs
+│       │   ├── keys.rs
+│       │   ├── signature.rs
+│       │   └── hash.rs
+│       ├── mempool/
+│       │   ├── mod.rs
+│       │   └── pool.rs
+│       ├── api/
+│       │   ├── mod.rs
+│       │   ├── json_rpc.rs
+│       │   ├── rest.rs
+│       │   └── websocket.rs
+│       └── config/
+│           ├── mod.rs
+│           └── network.rs
+├── wallet/
+│   ├── Cargo.toml
+│   └── src/
+│       ├── main.rs
+│       ├── wallet.rs
+│       └── commands.rs
+├── explorer/
+│   ├── frontend/
+│   │   ├── package.json
+│   │   ├── tsconfig.json
+│   │   ├── index.html
+│   │   └── src/
+│   │       ├── App.tsx
+│   │       ├── main.tsx
+│   │       ├── api.ts
+│   │       └── components/
+│   │           ├── Header.tsx
+│   │           ├── Stats.tsx
+│   │           ├── BlockList.tsx
+│   │           ├── TransactionList.tsx
+│   │           └── ValidatorList.tsx
+│   └── backend/
+│       ├── Cargo.toml
+│       └── src/
+│           └── main.rs
+├── docker/
+│   ├── Dockerfile.node
+│   ├── Dockerfile.explorer
+│   ├── Dockerfile.wallet
+│   ├── docker-compose.yml
+│   └── prometheus.yml
+├── scripts/
+│   ├── deploy_mainnet.sh
+│   ├── deploy_testnet.sh
+│   ├── generate_validator_keys.sh
+│   └── setup_devnet.sh
+├── config/
+│   ├── mainnet/
+│   │   └── genesis.json
+│   ├── testnet/
+│   │   └── genesis.json
+│   └── devnet/
+│       └── genesis.json
+└── docs/
+    ├── architecture.md
+    ├── api.md
+    ├── validator_guide.md
+    ├── wallet_guide.md
+    └── deployment.md

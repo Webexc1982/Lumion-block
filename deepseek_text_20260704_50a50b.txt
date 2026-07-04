@@ -1,0 +1,14 @@
+lumion-blockchain.zip
+├── .env.example
+├── .gitignore
+├── Cargo.toml
+├── rust-toolchain.toml
+├── README.md
+├── LICENSE
+├── node/ (complete Rust blockchain node)
+├── wallet/ (CLI wallet)
+├── explorer/ (blockchain explorer)
+├── docker/ (Docker configs)
+├── scripts/ (Deployment scripts)
+├── config/ (Network configs)
+└── docs/ (Documentation)

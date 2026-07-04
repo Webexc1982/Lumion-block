@@ -1,0 +1,14 @@
+[package]
+name = "lumion-node"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+lumion-core = { path = "../core" }
+lumion-consensus = { path = "../consensus" }
+libp2p = { version = "0.53", features = ["tokio", "gossipsub", "kad", "mdns", "noise", "yamux"] }
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+bincode = "1.3"
+tracing = "0.1"
+anyhow = "1.0"

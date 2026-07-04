@@ -1,0 +1,8 @@
+[package]
+name = "lumion-evm"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+revm = { version = "3.0", features = ["ethersdb", "serde"] }
+lumion-core = { path = "../core" }

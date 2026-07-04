@@ -1,0 +1,15 @@
+lumion/
+├── core/               # Blockchain engine (Rust)
+├── node/               # Full node implementations (validator, RPC, seed, archive)
+├── wallets/            # Backend & frontend wallet
+├── explorer/           # Block explorer frontend
+├── admin/              # Admin dashboard
+├── user-dashboard/     # User dashboard
+├── auth/               # Authentication service
+├── api/                # REST, JSON-RPC, WebSocket APIs
+├── contracts/          # Smart contract engine (EVM)
+├── sdk/                # Developer SDK (TypeScript)
+├── cli/                # CLI tools (Rust)
+├── docs/               # Documentation
+├── deployments/        # Docker, Kubernetes, CI/CD
+└── tests/              # Comprehensive test suite

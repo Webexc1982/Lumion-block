@@ -1,0 +1,71 @@
+lumion/
+├── Cargo.toml                 # Workspace
+├── core/                      # Blockchain engine (Rust)
+│   ├── Cargo.toml
+│   └── src/
+│       ├── block.rs
+│       ├── transaction.rs
+│       ├── crypto.rs
+│       ├── merkle.rs
+│       ├── state.rs
+│       ├── mempool.rs
+│       ├── chain.rs
+│       └── lib.rs
+├── consensus/                 # BFT PoS (Rust)
+│   ├── Cargo.toml
+│   └── src/
+│       ├── validator.rs
+│       ├── voting.rs
+│       ├── finality.rs
+│       └── lib.rs
+├── node/                      # Full node (Rust)
+│   ├── Cargo.toml
+│   └── src/
+│       ├── p2p.rs
+│       ├── sync.rs
+│       └── main.rs
+├── api/                       # REST/JSON-RPC/WS (Rust)
+│   ├── Cargo.toml
+│   └── src/
+│       ├── rpc.rs
+│       ├── rest.rs
+│       ├── ws.rs
+│       └── main.rs
+├── evm/                       # Smart contract engine (Rust)
+│   ├── Cargo.toml
+│   └── src/
+│       ├── executor.rs
+│       └── lib.rs
+├── sdk/                       # TypeScript SDK
+│   ├── package.json
+│   └── src/
+├── wallet-frontend/           # React wallet
+│   ├── package.json
+│   ├── src/
+│   └── public/
+├── explorer/                  # React explorer
+│   ├── package.json
+│   └── src/
+├── admin-dashboard/           # React admin
+│   ├── package.json
+│   └── src/
+├── cli/                       # CLI tools (Rust)
+│   ├── Cargo.toml
+│   └── src/
+├── deployments/
+│   ├── docker/
+│   │   ├── Dockerfile.node
+│   │   ├── Dockerfile.api
+│   │   └── docker-compose.yml
+│   └── kubernetes/
+│       ├── namespace.yaml
+│       ├── statefulset.yaml
+│       └── service.yaml
+├── tests/                     # Full test suite
+│   ├── integration/
+│   ├── load/
+│   └── e2e/
+└── docs/
+    ├── architecture.md
+    ├── validator-guide.md
+    └── api-reference.md

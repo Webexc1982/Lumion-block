@@ -1,0 +1,28 @@
+# Lumion Blockchain Environment Configuration
+
+# Network Configuration
+LUMION_NETWORK=mainnet  # mainnet, testnet, devnet
+LUMION_CHAIN_ID=1
+
+# Node Configuration
+LUMION_DATA_DIR=./data
+LUMION_LISTEN_ADDR=/ip4/0.0.0.0/tcp/30333
+LUMION_VALIDATOR_MODE=false
+LUMION_VALIDATOR_KEY=./config/validator_key.json
+
+# API Configuration
+LUMION_RPC_PORT=8545
+LUMION_REST_PORT=8080
+LUMION_WS_PORT=8546
+
+# Database Configuration
+LUMION_DB_PATH=./data/lumion.db
+LUMION_DB_MAX_OPEN_FILES=1024
+
+# Logging
+RUST_LOG=info
+RUST_BACKTRACE=0
+
+# Security
+LUMION_JWT_SECRET=your-secret-key-here
+LUMION_API_KEY=your-api-key-here
