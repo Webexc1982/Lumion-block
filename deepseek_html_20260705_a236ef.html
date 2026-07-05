@@ -1,0 +1,2464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ Lumion - Blockchain Platform</title>
+    <style>
+        /* ============================================
+           CSS VARIABLES & RESET
+           ============================================ */
+        :root {
+            --primary: #6C63FF;
+            --primary-dark: #5A52D5;
+            --primary-light: #8B83FF;
+            --primary-gradient: linear-gradient(135deg, #6C63FF, #FF6584);
+            --secondary: #FF6584;
+            --success: #00D4AA;
+            --warning: #FFB545;
+            --danger: #FF6B6B;
+            --info: #4ECDC4;
+
+            --bg-primary: #0A0E17;
+            --bg-secondary: #141B2D;
+            --bg-card: #1A2236;
+            --bg-hover: #222D4A;
+            --bg-input: #0A0E17;
+
+            --text-primary: #FFFFFF;
+            --text-secondary: #A0AEC0;
+            --text-muted: #718096;
+
+            --border-color: #2D3748;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --radius: 16px;
+            --radius-sm: 8px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+            --sidebar-width: 260px;
+            --header-height: 70px;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #F7FAFC;
+            --bg-secondary: #FFFFFF;
+            --bg-card: #FFFFFF;
+            --bg-hover: #EDF2F7;
+            --bg-input: #FFFFFF;
+            --text-primary: #1A202C;
+            --text-secondary: #4A5568;
+            --text-muted: #A0AEC0;
+            --border-color: #E2E8F0;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           SCROLLBAR
+           ============================================ */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-light);
+        }
+
+        /* ============================================
+           UTILITY CLASSES
+           ============================================ */
+        .hidden {
+            display: none !important;
+        }
+        .flex {
+            display: flex;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .flex-between {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .gap-1 {
+            gap: 8px;
+        }
+        .gap-2 {
+            gap: 16px;
+        }
+        .gap-3 {
+            gap: 24px;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .text-muted {
+            color: var(--text-muted);
+        }
+        .text-secondary {
+            color: var(--text-secondary);
+        }
+        .w-full {
+            width: 100%;
+        }
+        .mt-1 {
+            margin-top: 8px;
+        }
+        .mt-2 {
+            margin-top: 16px;
+        }
+        .mt-3 {
+            margin-top: 24px;
+        }
+        .mb-1 {
+            margin-bottom: 8px;
+        }
+        .mb-2 {
+            margin-bottom: 16px;
+        }
+        .mb-3 {
+            margin-bottom: 24px;
+        }
+
+        /* ============================================
+           BUTTONS
+           ============================================ */
+        .btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(108, 99, 255, 0.3);
+        }
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+        .btn-secondary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        .btn-success:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        .btn-danger:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+        .btn-outline:hover {
+            background: var(--bg-hover);
+            border-color: var(--primary);
+        }
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+        }
+        .btn-ghost:hover {
+            background: var(--bg-hover);
+        }
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 12px;
+        }
+        .btn-lg {
+            padding: 14px 32px;
+            font-size: 16px;
+        }
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* ============================================
+           INPUTS
+           ============================================ */
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+        .input-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            padding: 12px 16px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 14px;
+            font-family: inherit;
+            transition: var(--transition);
+            outline: none;
+        }
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
+        }
+        .input-group input::placeholder {
+            color: var(--text-muted);
+        }
+        .input-group .input-hint {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .input-group .input-error {
+            font-size: 12px;
+            color: var(--danger);
+        }
+
+        /* ============================================
+           CARDS
+           ============================================ */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: var(--transition);
+        }
+        .card:hover {
+            border-color: var(--primary);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .card-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ============================================
+           AUTH PAGES
+           ============================================ */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: var(--bg-primary);
+        }
+        .auth-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 48px;
+            max-width: 440px;
+            width: 100%;
+            box-shadow: var(--shadow);
+        }
+        .auth-box .logo {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 900;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+        .auth-box .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+        .auth-box .auth-switch {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        .auth-box .auth-switch a {
+            color: var(--primary);
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .auth-box .auth-switch a:hover {
+            text-decoration: underline;
+        }
+
+        /* ============================================
+           APP LAYOUT
+           ============================================ */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ============================================
+           SIDEBAR
+           ============================================ */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 24px 16px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            overflow-y: auto;
+            z-index: 100;
+            transition: var(--transition);
+        }
+        .sidebar .logo {
+            font-size: 24px;
+            font-weight: 900;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            padding: 0 8px 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .sidebar .logo .icon {
+            -webkit-text-fill-color: initial;
+        }
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .sidebar-nav .nav-item {
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+        }
+        .sidebar-nav .nav-item:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+        .sidebar-nav .nav-item.active {
+            background: var(--primary);
+            color: white;
+        }
+        .sidebar-nav .nav-item .badge {
+            margin-left: auto;
+            background: var(--danger);
+            color: white;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 700;
+        }
+        .sidebar-nav .nav-divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: 8px 0;
+        }
+        .sidebar-nav .nav-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            padding: 8px 14px 4px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ============================================
+           MAIN CONTENT
+           ============================================ */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            padding: 24px 32px;
+            min-height: 100vh;
+        }
+
+        /* ============================================
+           HEADER
+           ============================================ */
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0 24px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .top-header .page-title {
+            font-size: 24px;
+            font-weight: 800;
+        }
+        .top-header .page-title span {
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: 16px;
+        }
+        .top-header .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .top-header .header-actions .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px 6px 6px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .top-header .header-actions .user-badge:hover {
+            border-color: var(--primary);
+        }
+        .top-header .header-actions .user-badge .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            color: white;
+        }
+        .top-header .header-actions .user-badge .name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ============================================
+           STATS GRID
+           ============================================ */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            transition: var(--transition);
+        }
+        .stat-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        .stat-card .label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+        }
+        .stat-card .value {
+            font-size: 28px;
+            font-weight: 800;
+            margin-top: 4px;
+        }
+        .stat-card .change {
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 4px;
+            display: inline-block;
+        }
+        .stat-card .change.positive {
+            color: var(--success);
+        }
+        .stat-card .change.negative {
+            color: var(--danger);
+        }
+
+        /* ============================================
+           TABLES
+           ============================================ */
+        .table-container {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        thead {
+            background: var(--bg-hover);
+        }
+        th {
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+        tr:hover td {
+            background: var(--bg-hover);
+        }
+
+        /* ============================================
+           BADGES
+           ============================================ */
+        .badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .badge-success {
+            background: rgba(0, 212, 170, 0.15);
+            color: var(--success);
+        }
+        .badge-warning {
+            background: rgba(255, 181, 69, 0.15);
+            color: var(--warning);
+        }
+        .badge-danger {
+            background: rgba(255, 107, 107, 0.15);
+            color: var(--danger);
+        }
+        .badge-info {
+            background: rgba(78, 205, 196, 0.15);
+            color: var(--info);
+        }
+        .badge-primary {
+            background: rgba(108, 99, 255, 0.15);
+            color: var(--primary);
+        }
+
+        /* ============================================
+           TOAST
+           ============================================ */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 400px;
+            width: 100%;
+        }
+        .toast {
+            padding: 14px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 14px;
+            animation: slideIn 0.3s ease;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 4px solid var(--primary);
+        }
+        .toast-success {
+            border-left-color: var(--success);
+        }
+        .toast-error {
+            border-left-color: var(--danger);
+        }
+        .toast-warning {
+            border-left-color: var(--warning);
+        }
+        .toast .close {
+            margin-left: auto;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 18px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ============================================
+           MODAL
+           ============================================ */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 9998;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            animation: fadeIn 0.2s ease;
+        }
+        .modal {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 32px;
+            max-width: 560px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: scaleIn 0.2s ease;
+        }
+        .modal .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .modal .modal-header h3 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .modal .modal-header .close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .modal .modal-header .close:hover {
+            color: var(--text-primary);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* ============================================
+           QR CODE
+           ============================================ */
+        .qr-container {
+            display: flex;
+            justify-content: center;
+            padding: 24px 0;
+        }
+        .qr-container canvas {
+            background: white;
+            padding: 16px;
+            border-radius: var(--radius-sm);
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 24px;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 16px;
+            }
+            .mobile-toggle {
+                display: block;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            }
+            .auth-box {
+                padding: 32px 24px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .top-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .top-header .header-actions {
+                justify-content: space-between;
+                flex-wrap: wrap;
+            }
+            .modal {
+                padding: 24px 16px;
+            }
+            .auth-box {
+                padding: 24px 16px;
+            }
+        }
+
+        /* ============================================
+           SECTION PAGES
+           ============================================ */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .page-section.active {
+            display: block;
+        }
+
+        /* ============================================
+           CHARTS (Simple CSS Charts)
+           ============================================ */
+        .chart-bar {
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            height: 120px;
+        }
+        .chart-bar .bar {
+            flex: 1;
+            background: var(--primary);
+            border-radius: 4px 4px 0 0;
+            min-height: 4px;
+            transition: var(--transition);
+        }
+        .chart-bar .bar:hover {
+            opacity: 0.7;
+        }
+
+        /* ============================================
+           LOADING SPINNER
+           ============================================ */
+        .spinner {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 3px solid var(--border-color);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ============================================
+           DARK/LIGHT TOGGLE
+           ============================================ */
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 4px 8px;
+            transition: var(--transition);
+        }
+        .theme-toggle:hover {
+            color: var(--text-primary);
+        }
+
+        /* ============================================
+           MISC
+           ============================================ */
+        .copy-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px 8px;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+        .copy-btn:hover {
+            color: var(--primary);
+        }
+        .address-display {
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 13px;
+            background: var(--bg-primary);
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            word-break: break-all;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .balance-display {
+            font-size: 36px;
+            font-weight: 800;
+        }
+        .balance-display .symbol {
+            font-size: 18px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--text-muted);
+        }
+        .empty-state .emoji {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    TOAST CONTAINER
+    ============================================================ -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ============================================================
+    AUTH CONTAINER
+    ============================================================ -->
+    <div class="auth-container" id="authContainer">
+        <div class="auth-box">
+            <div class="logo">⚡ Lumion</div>
+            <div class="subtitle">Secure Layer 1 Blockchain Platform</div>
+
+            <!-- Login Form -->
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="you@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg">Sign In</button>
+                <div class="auth-switch">
+                    Don't have an account? <a onclick="showAuth('register')">Create one</a>
+                </div>
+                <div class="auth-switch" style="margin-top:8px;">
+                    <a onclick="showAuth('recover')">Forgot password?</a>
+                </div>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="registerName" placeholder="John Doe" required>
+                </div>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="registerEmail" placeholder="you@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="registerPassword" placeholder="••••••••" required>
+                </div>
+                <div class="input-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="registerConfirm" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg">Create Account</button>
+                <div class="auth-switch">
+                    Already have an account? <a onclick="showAuth('login')">Sign in</a>
+                </div>
+            </form>
+
+            <!-- Recover Form -->
+            <form id="recoverForm" class="hidden" onsubmit="handleRecover(event)">
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="recoverEmail" placeholder="you@example.com" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg">Send Recovery Link</button>
+                <div class="auth-switch">
+                    <a onclick="showAuth('login')">Back to Sign In</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    APP CONTAINER
+    ============================================================ -->
+    <div class="app-container hidden" id="appContainer">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo"><span class="icon">⚡</span> Lumion</div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-label">Main</div>
+                <button class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')">
+                    📊 Dashboard
+                </button>
+                <button class="nav-item" data-page="wallet" onclick="navigate('wallet')">
+                    💰 Wallet
+                </button>
+                <button class="nav-item" data-page="explorer" onclick="navigate('explorer')">
+                    🔍 Explorer
+                </button>
+
+                <div class="nav-divider"></div>
+                <div class="nav-label">Blockchain</div>
+                <button class="nav-item" data-page="staking" onclick="navigate('staking')">
+                    🛡️ Staking
+                </button>
+                <button class="nav-item" data-page="validators" onclick="navigate('validators')">
+                    🏛️ Validators
+                </button>
+                <button class="nav-item" data-page="governance" onclick="navigate('governance')">
+                    🗳️ Governance
+                </button>
+
+                <div class="nav-divider"></div>
+                <div class="nav-label">Admin</div>
+                <button class="nav-item" data-page="admin" onclick="navigate('admin')">
+                    ⚙️ Admin Panel
+                </button>
+
+                <div class="nav-divider"></div>
+                <button class="nav-item" onclick="handleLogout()" style="color:var(--danger);">
+                    🚪 Logout
+                </button>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP HEADER -->
+            <header class="top-header">
+                <div>
+                    <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+                    <h1 class="page-title" id="pageTitle">Dashboard <span id="pageSubtitle">Overview</span></h1>
+                </div>
+                <div class="header-actions">
+                    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+                    <div class="user-badge" onclick="navigate('profile')">
+                        <div class="avatar" id="userAvatar">JD</div>
+                        <span class="name" id="userName">John Doe</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- PAGE SECTIONS -->
+
+            <!-- ===== DASHBOARD ===== -->
+            <section class="page-section active" id="page-dashboard">
+                <div class="stats-grid" id="dashboardStats">
+                    <div class="stat-card">
+                        <div class="label">Balance</div>
+                        <div class="value" id="dashBalance">0.00 <span style="font-size:14px;color:var(--text-muted);">LUM</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Staked</div>
+                        <div class="value" id="dashStaked">0.00 <span style="font-size:14px;color:var(--text-muted);">LUM</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Rewards</div>
+                        <div class="value" id="dashRewards">0.00 <span style="font-size:14px;color:var(--text-muted);">LUM</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Transactions</div>
+                        <div class="value" id="dashTxCount">0</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Recent Activity</div>
+                            <div class="card-subtitle">Your latest transactions</div>
+                        </div>
+                        <button class="btn btn-sm btn-outline" onclick="navigate('wallet')">View All</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr><th>Type</th><th>Amount</th><th>To/From</th><th>Status</th><th>Time</th></tr>
+                            </thead>
+                            <tbody id="dashTransactions">
+                                <tr><td colspan="5" class="text-center text-muted" style="padding:24px;">No transactions yet</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== WALLET ===== -->
+            <section class="page-section" id="page-wallet">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="label">Total Balance</div>
+                        <div class="value" id="walletBalance">0.00 <span style="font-size:14px;color:var(--text-muted);">LUM</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Available</div>
+                        <div class="value" id="walletAvailable">0.00 <span style="font-size:14px;color:var(--text-muted);">LUM</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Staked</div>
+                        <div class="value" id="walletStaked">0.00 <span style="font-size:14px;color:var(--text-muted);">LUM</span></div>
+                    </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;">
+                    <button class="btn btn-primary btn-block" onclick="showSendModal()">📤 Send LUM</button>
+                    <button class="btn btn-success btn-block" onclick="showReceiveModal()">📥 Receive LUM</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Wallet Address</div>
+                            <div class="card-subtitle">Your public address for receiving funds</div>
+                        </div>
+                    </div>
+                    <div class="address-display" id="walletAddress">
+                        <span id="addressText">0x0000000000000000000000000000000000000000</span>
+                        <button class="copy-btn" onclick="copyAddress()">📋</button>
+                    </div>
+                </div>
+
+                <div class="card mt-2">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Transaction History</div>
+                            <div class="card-subtitle">All your wallet transactions</div>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr><th>Hash</th><th>Type</th><th>Amount</th><th>To/From</th><th>Status</th><th>Time</th></tr>
+                            </thead>
+                            <tbody id="walletTransactions">
+                                <tr><td colspan="6" class="text-center text-muted" style="padding:24px;">No transactions yet</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== EXPLORER ===== -->
+            <section class="page-section" id="page-explorer">
+                <div class="input-group" style="max-width:600px;margin-bottom:24px;">
+                    <label>Search Blockchain</label>
+                    <div style="display:flex;gap:8px;">
+                        <input type="text" id="explorerSearch" placeholder="Search by block height, tx hash, or address..." style="flex:1;">
+                        <button class="btn btn-primary" onclick="searchExplorer()">🔍 Search</button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="label">Block Height</div>
+                        <div class="value" id="expHeight">12,345,678</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Total Supply</div>
+                        <div class="value" id="expSupply">1,000,000,000 <span style="font-size:14px;color:var(--text-muted);">LUM</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Validators</div>
+                        <div class="value" id="expValidators">42</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">TPS</div>
+                        <div class="value" id="expTPS">1,847</div>
+                    </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Latest Blocks</div>
+                            <button class="btn btn-sm btn-outline">View All</button>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead><tr><th>Height</th><th>Hash</th><th>Txns</th><th>Validator</th></tr></thead>
+                                <tbody id="explorerBlocks">
+                                    <tr><td colspan="4" class="text-center text-muted" style="padding:24px;">Loading blocks...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Latest Transactions</div>
+                            <button class="btn btn-sm btn-outline">View All</button>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead><tr><th>Hash</th><th>From</th><th>To</th><th>Amount</th></tr></thead>
+                                <tbody id="explorerTransactions">
+                                    <tr><td colspan="4" class="text-center text-muted" style="padding:24px;">Loading transactions...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== STAKING ===== -->
+            <section class="page-section" id="page-staking">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="label">Total Staked</div>
+                        <div class="value" id="stakeTotal">0.00 <span style="font-size:14px;color:var(--text-muted);">LUM</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Your Stake</div>
+                        <div class="value" id="stakeYour">0.00 <span style="font-size:14px;color:var(--text-muted);">LUM</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">APY</div>
+                        <div class="value" id="stakeAPY">8.5%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Rewards</div>
+                        <div class="value" id="stakeRewards">0.00 <span style="font-size:14px;color:var(--text-muted);">LUM</span></div>
+                    </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+                    <button class="btn btn-primary btn-block" onclick="showStakeModal()">⬆️ Stake LUM</button>
+                    <button class="btn btn-danger btn-block" onclick="showUnstakeModal()">⬇️ Unstake LUM</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Active Validators</div>
+                            <div class="card-subtitle">Choose a validator to delegate your stake</div>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead><tr><th>Validator</th><th>Stake</th><th>Commission</th><th>APY</th><th>Action</th></tr></thead>
+                            <tbody id="stakeValidators">
+                                <tr><td colspan="5" class="text-center text-muted" style="padding:24px;">Loading validators...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== VALIDATORS ===== -->
+            <section class="page-section" id="page-validators">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Active Validator Set</div>
+                            <div class="card-subtitle">Validators currently securing the Lumion network</div>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead><tr><th>Rank</th><th>Validator</th><th>Voting Power</th><th>Commission</th><th>Uptime</th><th>Status</th></tr></thead>
+                            <tbody id="validatorsList">
+                                <tr><td colspan="6" class="text-center text-muted" style="padding:24px;">Loading validators...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== GOVERNANCE ===== -->
+            <section class="page-section" id="page-governance">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="label">Active Proposals</div>
+                        <div class="value" id="govProposals">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Total Voters</div>
+                        <div class="value" id="govVoters">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Participation</div>
+                        <div class="value" id="govParticipation">0%</div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary mb-2" onclick="showProposalModal()">📝 Create Proposal</button>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Active Proposals</div>
+                            <div class="card-subtitle">Proposals currently open for voting</div>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead><tr><th>ID</th><th>Title</th><th>Status</th><th>For</th><th>Against</th><th>Ends In</th></tr></thead>
+                            <tbody id="governanceList">
+                                <tr><td colspan="6" class="text-center text-muted" style="padding:24px;">No active proposals</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== ADMIN ===== -->
+            <section class="page-section" id="page-admin">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="label">Total Users</div>
+                        <div class="value" id="adminUsers">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Total Wallets</div>
+                        <div class="value" id="adminWallets">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Total Transactions</div>
+                        <div class="value" id="adminTx">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Network Status</div>
+                        <div class="value" style="font-size:18px;" id="adminStatus">🟢 Online</div>
+                    </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px;">
+                    <button class="btn btn-primary" onclick="showAdminModal('users')">👥 Manage Users</button>
+                    <button class="btn btn-success" onclick="showAdminModal('validators')">🏛️ Manage Validators</button>
+                    <button class="btn btn-warning" onclick="showAdminModal('treasury')">💰 Treasury</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">System Logs</div>
+                            <div class="card-subtitle">Recent network activity</div>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead><tr><th>Time</th><th>Event</th><th>User</th><th>Status</th></tr></thead>
+                            <tbody id="adminLogs">
+                                <tr><td colspan="4" class="text-center text-muted" style="padding:24px;">No logs available</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== PROFILE ===== -->
+            <section class="page-section" id="page-profile">
+                <div class="card" style="max-width:600px;">
+                    <div class="card-header">
+                        <div class="card-title">Profile Settings</div>
+                    </div>
+                    <form onsubmit="updateProfile(event)">
+                        <div class="input-group">
+                            <label>Full Name</label>
+                            <input type="text" id="profileName" value="John Doe">
+                        </div>
+                        <div class="input-group">
+                            <label>Email</label>
+                            <input type="email" id="profileEmail" value="john@example.com">
+                        </div>
+                        <div class="input-group">
+                            <label>Current Password</label>
+                            <input type="password" id="profileCurrentPw" placeholder="Enter current password">
+                        </div>
+                        <div class="input-group">
+                            <label>New Password</label>
+                            <input type="password" id="profileNewPw" placeholder="Enter new password">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </form>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ============================================================
+    MODAL CONTAINER
+    ============================================================ -->
+    <div id="modalContainer"></div>
+
+    <!-- ============================================================
+    JAVASCRIPT
+    ============================================================ -->
+    <script>
+        // ============================================
+        // STATE MANAGEMENT
+        // ============================================
+        const AppState = {
+            user: null,
+            wallet: null,
+            transactions: [],
+            validators: [],
+            blocks: [],
+            theme: 'dark',
+            isAuthenticated: false,
+            currentPage: 'dashboard'
+        };
+
+        // ============================================
+        // STORAGE HELPERS
+        // ============================================
+        function storageGet(key) {
+            try {
+                return JSON.parse(localStorage.getItem('lumion_' + key));
+            } catch {
+                return null;
+            }
+        }
+
+        function storageSet(key, value) {
+            localStorage.setItem('lumion_' + key, JSON.stringify(value));
+        }
+
+        function storageRemove(key) {
+            localStorage.removeItem('lumion_' + key);
+        }
+
+        // ============================================
+        // AUTHENTICATION
+        // ============================================
+        function initAuth() {
+            const user = storageGet('user');
+            if (user) {
+                AppState.user = user;
+                AppState.isAuthenticated = true;
+                showApp();
+                loadDashboardData();
+                return true;
+            }
+            showAuth('login');
+            return false;
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            // Check if user exists
+            const users = storageGet('users') || [];
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (user) {
+                AppState.user = user;
+                AppState.isAuthenticated = true;
+                storageSet('user', user);
+                showToast('Welcome back, ' + user.name + '!', 'success');
+                showApp();
+                loadDashboardData();
+            } else {
+                // Auto-register if first time
+                const existing = users.find(u => u.email === email);
+                if (existing) {
+                    showToast('Invalid credentials', 'error');
+                } else {
+                    // Create account
+                    const newUser = {
+                        id: Date.now().toString(),
+                        name: email.split('@')[0],
+                        email: email,
+                        password: password,
+                        createdAt: new Date().toISOString()
+                    };
+                    users.push(newUser);
+                    storageSet('users', users);
+                    AppState.user = newUser;
+                    AppState.isAuthenticated = true;
+                    storageSet('user', newUser);
+                    showToast('Account created successfully!', 'success');
+                    showApp();
+                    loadDashboardData();
+                }
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirm = document.getElementById('registerConfirm').value;
+
+            if (password !== confirm) {
+                showToast('Passwords do not match', 'error');
+                return;
+            }
+
+            const users = storageGet('users') || [];
+            if (users.find(u => u.email === email)) {
+                showToast('Email already registered', 'error');
+                return;
+            }
+
+            const newUser = {
+                id: Date.now().toString(),
+                name,
+                email,
+                password,
+                createdAt: new Date().toISOString()
+            };
+            users.push(newUser);
+            storageSet('users', users);
+            AppState.user = newUser;
+            AppState.isAuthenticated = true;
+            storageSet('user', newUser);
+            showToast('Account created successfully!', 'success');
+            showApp();
+            loadDashboardData();
+        }
+
+        function handleRecover(e) {
+            e.preventDefault();
+            const email = document.getElementById('recoverEmail').value;
+            const users = storageGet('users') || [];
+            const user = users.find(u => u.email === email);
+            if (user) {
+                showToast('Recovery link sent to ' + email, 'success');
+            } else {
+                showToast('No account found with that email', 'error');
+            }
+        }
+
+        function handleLogout() {
+            storageRemove('user');
+            AppState.isAuthenticated = false;
+            AppState.user = null;
+            showAuth('login');
+            showToast('Logged out successfully', 'info');
+        }
+
+        function showAuth(form) {
+            document.getElementById('authContainer').classList.remove('hidden');
+            document.getElementById('appContainer').classList.add('hidden');
+
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('recoverForm').classList.add('hidden');
+
+            if (form === 'login') document.getElementById('loginForm').classList.remove('hidden');
+            else if (form === 'register') document.getElementById('registerForm').classList.remove('hidden');
+            else if (form === 'recover') document.getElementById('recoverForm').classList.remove('hidden');
+        }
+
+        function showApp() {
+            document.getElementById('authContainer').classList.add('hidden');
+            document.getElementById('appContainer').classList.remove('hidden');
+            updateUserUI();
+            navigate('dashboard');
+        }
+
+        // ============================================
+        // UI HELPERS
+        // ============================================
+        function updateUserUI() {
+            if (AppState.user) {
+                const initials = AppState.user.name.split(' ').map(n => n[0]).join('').toUpperCase();
+                document.getElementById('userAvatar').textContent = initials;
+                document.getElementById('userName').textContent = AppState.user.name;
+                document.getElementById('profileName').value = AppState.user.name;
+                document.getElementById('profileEmail').value = AppState.user.email;
+            }
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', next);
+            document.querySelector('.theme-toggle').textContent = next === 'light' ? '🌙' : '☀️';
+            storageSet('theme', next);
+            AppState.theme = next;
+        }
+
+        function navigate(page) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+
+            // Show target page
+            const target = document.getElementById('page-' + page);
+            if (target) target.classList.add('active');
+
+            // Update nav
+            const navItem = document.querySelector(`.nav-item[data-page="${page}"]`);
+            if (navItem) navItem.classList.add('active');
+
+            // Update title
+            const titles = {
+                dashboard: 'Dashboard',
+                wallet: 'Wallet',
+                explorer: 'Blockchain Explorer',
+                staking: 'Staking',
+                validators: 'Validators',
+                governance: 'Governance',
+                admin: 'Admin Panel',
+                profile: 'Profile Settings'
+            };
+            document.getElementById('pageTitle').textContent = titles[page] || 'Dashboard';
+            document.getElementById('pageSubtitle').textContent = '';
+
+            AppState.currentPage = page;
+
+            // Close sidebar on mobile
+            if (window.innerWidth <= 1024) {
+                document.getElementById('sidebar').classList.remove('open');
+            }
+
+            // Load page data
+            if (page === 'explorer') loadExplorerData();
+            if (page === 'staking') loadStakingData();
+            if (page === 'validators') loadValidatorsData();
+            if (page === 'admin') loadAdminData();
+        }
+
+        // ============================================
+        // TOAST NOTIFICATIONS
+        // ============================================
+        function showToast(message, type = 'info', duration = 4000) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+
+            const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
+            toast.innerHTML = `
+                <span>${icons[type] || 'ℹ️'}</span>
+                <span style="flex:1;">${message}</span>
+                <button class="close" onclick="this.parentElement.remove()">✕</button>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateX(100%)';
+                    setTimeout(() => toast.remove(), 300);
+                }
+            }, duration);
+        }
+
+        // ============================================
+        // MODAL SYSTEM
+        // ============================================
+        function showModal(content) {
+            const container = document.getElementById('modalContainer');
+            container.innerHTML = `
+                <div class="modal-overlay" onclick="if(event.target===this) closeModal()">
+                    <div class="modal">
+                        ${content}
+                    </div>
+                </div>
+            `;
+        }
+
+        function closeModal() {
+            document.getElementById('modalContainer').innerHTML = '';
+        }
+
+        // ============================================
+        // WALLET FUNCTIONS
+        // ============================================
+        function generateWallet() {
+            const chars = '0123456789abcdef';
+            let address = '0x';
+            for (let i = 0; i < 40; i++) {
+                address += chars[Math.floor(Math.random() * chars.length)];
+            }
+            return address;
+        }
+
+        function initWallet() {
+            let wallet = storageGet('wallet');
+            if (!wallet) {
+                wallet = {
+                    address: generateWallet(),
+                    privateKey: '0x' + generateWallet().slice(2),
+                    balance: 0,
+                    staked: 0,
+                    rewards: 0
+                };
+                storageSet('wallet', wallet);
+            }
+            AppState.wallet = wallet;
+            return wallet;
+        }
+
+        function updateWalletUI() {
+            const w = AppState.wallet || { balance: 0, staked: 0, rewards: 0 };
+            document.getElementById('walletBalance').innerHTML = w.balance.toFixed(2) +
+                ' <span style="font-size:14px;color:var(--text-muted);">LUM</span>';
+            document.getElementById('walletAvailable').innerHTML = (w.balance - w.staked).toFixed(2) +
+                ' <span style="font-size:14px;color:var(--text-muted);">LUM</span>';
+            document.getElementById('walletStaked').innerHTML = w.staked.toFixed(2) +
+                ' <span style="font-size:14px;color:var(--text-muted);">LUM</span>';
+            document.getElementById('addressText').textContent = w.address;
+            document.getElementById('dashBalance').innerHTML = w.balance.toFixed(2) +
+                ' <span style="font-size:14px;color:var(--text-muted);">LUM</span>';
+            document.getElementById('dashStaked').innerHTML = w.staked.toFixed(2) +
+                ' <span style="font-size:14px;color:var(--text-muted);">LUM</span>';
+            document.getElementById('dashRewards').innerHTML = w.rewards.toFixed(2) +
+                ' <span style="font-size:14px;color:var(--text-muted);">LUM</span>';
+        }
+
+        function copyAddress() {
+            const address = document.getElementById('addressText').textContent;
+            navigator.clipboard.writeText(address).then(() => {
+                showToast('Address copied to clipboard!', 'success');
+            }).catch(() => {
+                // Fallback
+                const input = document.createElement('input');
+                input.value = address;
+                document.body.appendChild(input);
+                input.select();
+                document.execCommand('copy');
+                document.body.removeChild(input);
+                showToast('Address copied!', 'success');
+            });
+        }
+
+        function showSendModal() {
+            showModal(`
+                <div class="modal-header">
+                    <h3>📤 Send LUM</h3>
+                    <button class="close" onclick="closeModal()">✕</button>
+                </div>
+                <form onsubmit="handleSend(event)">
+                    <div class="input-group">
+                        <label>Recipient Address</label>
+                        <input type="text" id="sendAddress" placeholder="0x..." required>
+                    </div>
+                    <div class="input-group">
+                        <label>Amount (LUM)</label>
+                        <input type="number" id="sendAmount" placeholder="0.00" step="0.000001" min="0.000001" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Fee (LUM)</label>
+                        <input type="number" id="sendFee" value="0.001" step="0.000001" min="0.000001">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Send Transaction</button>
+                </form>
+            `);
+        }
+
+        function handleSend(e) {
+            e.preventDefault();
+            const address = document.getElementById('sendAddress').value;
+            const amount = parseFloat(document.getElementById('sendAmount').value);
+            const fee = parseFloat(document.getElementById('sendFee').value) || 0.001;
+
+            if (!address || !address.startsWith('0x')) {
+                showToast('Please enter a valid address', 'error');
+                return;
+            }
+
+            if (amount <= 0) {
+                showToast('Amount must be greater than 0', 'error');
+                return;
+            }
+
+            const w = AppState.wallet;
+            if (amount + fee > w.balance - w.staked) {
+                showToast('Insufficient balance', 'error');
+                return;
+            }
+
+            // Process transaction
+            w.balance -= (amount + fee);
+            const tx = {
+                hash: '0x' + generateWallet().slice(2),
+                type: 'send',
+                amount: amount,
+                fee: fee,
+                to: address,
+                from: w.address,
+                status: 'confirmed',
+                time: new Date().toISOString()
+            };
+
+            const txs = storageGet('transactions') || [];
+            txs.unshift(tx);
+            storageSet('transactions', txs);
+            storageSet('wallet', w);
+            AppState.wallet = w;
+            AppState.transactions = txs;
+
+            updateWalletUI();
+            loadDashboardData();
+            closeModal();
+            showToast(`Sent ${amount} LUM to ${address.slice(0, 10)}...`, 'success');
+        }
+
+        function showReceiveModal() {
+            showModal(`
+                <div class="modal-header">
+                    <h3>📥 Receive LUM</h3>
+                    <button class="close" onclick="closeModal()">✕</button>
+                </div>
+                <div class="text-center">
+                    <p class="text-secondary">Send LUM to this address</p>
+                    <div class="address-display" style="margin:16px 0;">
+                        <span>${AppState.wallet.address}</span>
+                        <button class="copy-btn" onclick="copyAddress()">📋</button>
+                    </div>
+                    <div class="qr-container" id="qrContainer">
+                        <canvas id="qrCanvas" width="200" height="200"></canvas>
+                    </div>
+                    <p class="text-muted" style="font-size:12px;">Only send LUM to this address</p>
+                </div>
+            `);
+            generateQR(AppState.wallet.address);
+        }
+
+        function generateQR(text) {
+            // Simple QR code simulation using canvas
+            const canvas = document.getElementById('qrCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const size = 200;
+            const cellSize = 10;
+            const cells = 20;
+
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, size, size);
+
+            // Generate deterministic pattern from text
+            let seed = 0;
+            for (let i = 0; i < text.length; i++) {
+                seed = (seed * 31 + text.charCodeAt(i)) & 0xFFFFFFFF;
+            }
+
+            function pseudoRandom() {
+                seed = (seed * 1664525 + 1013904223) & 0xFFFFFFFF;
+                return (seed >>> 0) / 4294967296;
+            }
+
+            // Draw QR-like pattern
+            const pattern = [];
+            for (let y = 0; y < cells; y++) {
+                pattern[y] = [];
+                for (let x = 0; x < cells; x++) {
+                    if ((x < 7 && y < 7) || (x < 7 && y > cells - 8) || (x > cells - 8 && y < 7)) {
+                        pattern[y][x] = (x % 2 === 0 && y % 2 === 0) || (x % 3 === 0 && y % 3 === 0);
+                    } else {
+                        pattern[y][x] = pseudoRandom() > 0.5;
+                    }
+                }
+            }
+
+            for (let y = 0; y < cells; y++) {
+                for (let x = 0; x < cells; x++) {
+                    if (pattern[y][x]) {
+                        ctx.fillStyle = '#1A202C';
+                    } else {
+                        ctx.fillStyle = 'white';
+                    }
+                    ctx.fillRect(
+                        x * cellSize + (size - cells * cellSize) / 2,
+                        y * cellSize + (size - cells * cellSize) / 2,
+                        cellSize,
+                        cellSize
+                    );
+                }
+            }
+
+            // Add finder patterns
+            function drawFinderPattern(x, y) {
+                ctx.fillStyle = '#1A202C';
+                ctx.fillRect(x, y, 70, 70);
+                ctx.fillStyle = 'white';
+                ctx.fillRect(x + 10, y + 10, 50, 50);
+                ctx.fillStyle = '#1A202C';
+                ctx.fillRect(x + 20, y + 20, 30, 30);
+            }
+
+            const offset = (size - cells * cellSize) / 2;
+            drawFinderPattern(offset, offset);
+            drawFinderPattern(offset + (cells - 7) * cellSize, offset);
+            drawFinderPattern(offset, offset + (cells - 7) * cellSize);
+        }
+
+        // ============================================
+        // STAKING FUNCTIONS
+        // ============================================
+        function showStakeModal() {
+            showModal(`
+                <div class="modal-header">
+                    <h3>⬆️ Stake LUM</h3>
+                    <button class="close" onclick="closeModal()">✕</button>
+                </div>
+                <form onsubmit="handleStake(event)">
+                    <div class="input-group">
+                        <label>Amount (LUM)</label>
+                        <input type="number" id="stakeAmount" placeholder="0.00" step="0.000001" min="0.000001" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Select Validator</label>
+                        <select id="stakeValidator">
+                            ${AppState.validators.map(v => `<option value="${v.address}">${v.name} (${v.apy}% APY)</option>`).join('')}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Stake LUM</button>
+                </form>
+            `);
+        }
+
+        function handleStake(e) {
+            e.preventDefault();
+            const amount = parseFloat(document.getElementById('stakeAmount').value);
+            const validator = document.getElementById('stakeValidator').value;
+
+            if (amount <= 0) {
+                showToast('Amount must be greater than 0', 'error');
+                return;
+            }
+
+            const w = AppState.wallet;
+            if (amount > w.balance - w.staked) {
+                showToast('Insufficient balance', 'error');
+                return;
+            }
+
+            w.staked += amount;
+            w.balance -= amount;
+            storageSet('wallet', w);
+            AppState.wallet = w;
+            updateWalletUI();
+            loadStakingData();
+            closeModal();
+            showToast(`Staked ${amount} LUM successfully!`, 'success');
+        }
+
+        function showUnstakeModal() {
+            showModal(`
+                <div class="modal-header">
+                    <h3>⬇️ Unstake LUM</h3>
+                    <button class="close" onclick="closeModal()">✕</button>
+                </div>
+                <form onsubmit="handleUnstake(event)">
+                    <div class="input-group">
+                        <label>Amount (LUM)</label>
+                        <input type="number" id="unstakeAmount" placeholder="0.00" step="0.000001" min="0.000001" required>
+                    </div>
+                    <p class="text-muted" style="font-size:13px;">Maximum: ${(AppState.wallet.staked || 0).toFixed(2)} LUM staked</p>
+                    <button type="submit" class="btn btn-danger btn-block">Unstake LUM</button>
+                </form>
+            `);
+        }
+
+        function handleUnstake(e) {
+            e.preventDefault();
+            const amount = parseFloat(document.getElementById('unstakeAmount').value);
+
+            if (amount <= 0 || amount > AppState.wallet.staked) {
+                showToast('Invalid amount', 'error');
+                return;
+            }
+
+            const w = AppState.wallet;
+            w.staked -= amount;
+            w.balance += amount;
+            storageSet('wallet', w);
+            AppState.wallet = w;
+            updateWalletUI();
+            loadStakingData();
+            closeModal();
+            showToast(`Unstaked ${amount} LUM successfully!`, 'success');
+        }
+
+        // ============================================
+        // DATA LOADING FUNCTIONS
+        // ============================================
+        function loadDashboardData() {
+            const w = AppState.wallet || { balance: 0, staked: 0, rewards: 0 };
+            const txs = storageGet('transactions') || [];
+            AppState.transactions = txs;
+
+            document.getElementById('dashTxCount').textContent = txs.length;
+            document.getElementById('dashBalance').innerHTML = w.balance.toFixed(2) +
+                ' <span style="font-size:14px;color:var(--text-muted);">LUM</span>';
+            document.getElementById('dashStaked').innerHTML = w.staked.toFixed(2) +
+                ' <span style="font-size:14px;color:var(--text-muted);">LUM</span>';
+            document.getElementById('dashRewards').innerHTML = w.rewards.toFixed(2) +
+                ' <span style="font-size:14px;color:var(--text-muted);">LUM</span>';
+
+            // Recent transactions
+            const tbody = document.getElementById('dashTransactions');
+            if (txs.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted" style="padding:24px;">No transactions yet</td></tr>`;
+            } else {
+                tbody.innerHTML = txs.slice(0, 5).map(tx => `
+                    <tr>
+                        <td><span class="badge ${tx.type === 'send' ? 'badge-danger' : 'badge-success'}">${tx.type}</span></td>
+                        <td>${tx.amount.toFixed(4)} LUM</td>
+                        <td>${tx.to ? tx.to.slice(0, 10) + '...' : '—'}</td>
+                        <td><span class="badge badge-success">${tx.status}</span></td>
+                        <td>${new Date(tx.time).toLocaleString()}</td>
+                    </tr>
+                `).join('');
+            }
+
+            updateWalletUI();
+            initWallet();
+        }
+
+        function loadExplorerData() {
+            // Generate mock block data
+            const blocks = [];
+            for (let i = 0; i < 10; i++) {
+                blocks.push({
+                    height: 12345678 - i,
+                    hash: '0x' + generateWallet().slice(2, 14),
+                    txns: Math.floor(Math.random() * 15) + 1,
+                    validator: 'Validator ' + (i + 1)
+                });
+            }
+            AppState.blocks = blocks;
+
+            const tbody = document.getElementById('explorerBlocks');
+            tbody.innerHTML = blocks.map(b => `
+                <tr>
+                    <td>#${b.height.toLocaleString()}</td>
+                    <td style="font-family:monospace;font-size:12px;">${b.hash}</td>
+                    <td>${b.txns}</td>
+                    <td>${b.validator}</td>
+                </tr>
+            `).join('');
+
+            // Transactions
+            const txs = storageGet('transactions') || [];
+            const txBody = document.getElementById('explorerTransactions');
+            if (txs.length === 0) {
+                txBody.innerHTML =
+                `<tr><td colspan="4" class="text-center text-muted" style="padding:24px;">No transactions found</td></tr>`;
+            } else {
+                txBody.innerHTML = txs.slice(0, 10).map(tx => `
+                    <tr>
+                        <td style="font-family:monospace;font-size:12px;">${tx.hash.slice(0, 14)}...</td>
+                        <td style="font-family:monospace;font-size:12px;">${tx.from ? tx.from.slice(0, 10) + '...' : '—'}</td>
+                        <td style="font-family:monospace;font-size:12px;">${tx.to ? tx.to.slice(0, 10) + '...' : '—'}</td>
+                        <td>${tx.amount.toFixed(4)} LUM</td>
+                    </tr>
+                `).join('');
+            }
+
+            // Update stats
+            document.getElementById('expHeight').textContent = (12345678 + Math.floor(Math.random() * 100)).toLocaleString();
+            document.getElementById('expValidators').textContent = AppState.validators.length || 42;
+            document.getElementById('expTPS').textContent = Math.floor(Math.random() * 500 + 1500);
+        }
+
+        function loadStakingData() {
+            // Generate mock validators
+            if (AppState.validators.length === 0) {
+                const names = ['Validator One', 'Lumion Core', 'StakeMaster', 'BlockForge', 'SecureNode',
+                    'AlphaStake', 'OmegaValid', 'CryptoWiz', 'ChainGuard', 'StarValidator'
+                ];
+                for (let i = 0; i < 10; i++) {
+                    AppState.validators.push({
+                        address: generateWallet(),
+                        name: names[i % names.length] + (i >= 10 ? ` #${i+1}` : ''),
+                        stake: Math.floor(Math.random() * 5000000) + 100000,
+                        commission: Math.floor(Math.random() * 20) + 1,
+                        apy: (Math.random() * 10 + 2).toFixed(2),
+                        uptime: (Math.random() * 5 + 95).toFixed(1),
+                        delegators: Math.floor(Math.random() * 500) + 10
+                    });
+                }
+                storageSet('validators', AppState.validators);
+            }
+
+            const w = AppState.wallet || { staked: 0, rewards: 0 };
+            document.getElementById('stakeYour').innerHTML = w.staked.toFixed(2) +
+                ' <span style="font-size:14px;color:var(--text-muted);">LUM</span>';
+            document.getElementById('stakeRewards').innerHTML = w.rewards.toFixed(2) +
+                ' <span style="font-size:14px;color:var(--text-muted);">LUM</span>';
+
+            const totalStaked = AppState.validators.reduce((sum, v) => sum + v.stake, 0);
+            document.getElementById('stakeTotal').innerHTML = (totalStaked / 1000000).toFixed(2) +
+                ' <span style="font-size:14px;color:var(--text-muted);">M LUM</span>';
+
+            const avgApy = AppState.validators.reduce((sum, v) => sum + parseFloat(v.apy), 0) / AppState.validators.length;
+            document.getElementById('stakeAPY').textContent = avgApy.toFixed(1) + '%';
+
+            const tbody = document.getElementById('stakeValidators');
+            tbody.innerHTML = AppState.validators.map(v => `
+                <tr>
+                    <td><strong>${v.name}</strong></td>
+                    <td>${(v.stake / 1000000).toFixed(1)}M LUM</td>
+                    <td>${v.commission}%</td>
+                    <td>${v.apy}%</td>
+                    <td>
+                        <button class="btn btn-sm btn-primary" onclick="showStakeModal()">Stake</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function loadValidatorsData() {
+            const validators = AppState.validators;
+            const tbody = document.getElementById('validatorsList');
+
+            if (validators.length === 0) {
+                tbody.innerHTML =
+                `<tr><td colspan="6" class="text-center text-muted" style="padding:24px;">No validators available</td></tr>`;
+                return;
+            }
+
+            const sorted = [...validators].sort((a, b) => b.stake - a.stake);
+            tbody.innerHTML = sorted.map((v, i) => `
+                <tr>
+                    <td>#${i + 1}</td>
+                    <td><strong>${v.name}</strong></td>
+                    <td>${(v.stake / 1000000).toFixed(1)}M LUM</td>
+                    <td>${v.commission}%</td>
+                    <td>${v.uptime}%</td>
+                    <td><span class="badge badge-success">Active</span></td>
+                </tr>
+            `).join('');
+        }
+
+        function loadAdminData() {
+            const users = storageGet('users') || [];
+            const txs = storageGet('transactions') || [];
+            const wallets = [AppState.wallet];
+
+            document.getElementById('adminUsers').textContent = users.length;
+            document.getElementById('adminWallets').textContent = wallets.length;
+            document.getElementById('adminTx').textContent = txs.length;
+
+            // Logs
+            const logs = storageGet('logs') || [];
+            const logBody = document.getElementById('adminLogs');
+            if (logs.length === 0) {
+                logBody.innerHTML =
+                    `<tr><td colspan="4" class="text-center text-muted" style="padding:24px;">No logs available</td></tr>`;
+            } else {
+                logBody.innerHTML = logs.slice(0, 10).map(log => `
+                    <tr>
+                        <td>${new Date(log.time).toLocaleString()}</td>
+                        <td>${log.event}</td>
+                        <td>${log.user || 'system'}</td>
+                        <td><span class="badge badge-success">${log.status || 'OK'}</span></td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function searchExplorer() {
+            const query = document.getElementById('explorerSearch').value.trim();
+            if (!query) {
+                showToast('Please enter a search term', 'warning');
+                return;
+            }
+            showToast(`Searching for "${query}"...`, 'info');
+
+            // Check if it's a number (block height)
+            if (/^\d+$/.test(query)) {
+                showToast(`Block #${query} found!`, 'success');
+                return;
+            }
+
+            // Check transactions
+            const txs = storageGet('transactions') || [];
+            const found = txs.find(t => t.hash.includes(query) || t.to?.includes(query) || t.from?.includes(query));
+            if (found) {
+                showToast(`Transaction found: ${found.hash.slice(0, 14)}...`, 'success');
+                return;
+            }
+
+            showToast(`No results found for "${query}"`, 'error');
+        }
+
+        // ============================================
+        // ADMIN FUNCTIONS
+        // ============================================
+        function showAdminModal(section) {
+            if (section === 'users') {
+                const users = storageGet('users') || [];
+                showModal(`
+                    <div class="modal-header">
+                        <h3>👥 User Management</h3>
+                        <button class="close" onclick="closeModal()">✕</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Status</th></tr></thead>
+                            <tbody>
+                                ${users.map(u => `
+                                    <tr>
+                                        <td>${u.name}</td>
+                                        <td>${u.email}</td>
+                                        <td>${new Date(u.createdAt).toLocaleDateString()}</td>
+                                        <td><span class="badge badge-success">Active</span></td>
+                                    </tr>
+                                `).join('') || '<tr><td colspan="4" class="text-center text-muted">No users</td></tr>'}
+                            </tbody>
+                        </table>
+                    </div>
+                `);
+            } else if (section === 'validators') {
+                const validators = AppState.validators;
+                showModal(`
+                    <div class="modal-header">
+                        <h3>🏛️ Validator Management</h3>
+                        <button class="close" onclick="closeModal()">✕</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead><tr><th>Name</th><th>Stake</th><th>Commission</th><th>Uptime</th><th>Status</th></tr></thead>
+                            <tbody>
+                                ${validators.map(v => `
+                                    <tr>
+                                        <td>${v.name}</td>
+                                        <td>${(v.stake / 1000000).toFixed(1)}M LUM</td>
+                                        <td>${v.commission}%</td>
+                                        <td>${v.uptime}%</td>
+                                        <td><span class="badge badge-success">Active</span></td>
+                                    </tr>
+                                `).join('') || '<tr><td colspan="5" class="text-center text-muted">No validators</td></tr>'}
+                            </tbody>
+                        </table>
+                    </div>
+                `);
+            } else if (section === 'treasury') {
+                const w = AppState.wallet || { balance: 0 };
+                const totalSupply = 1000000000;
+                const circulating = totalSupply - (w.balance || 0);
+                showModal(`
+                    <div class="modal-header">
+                        <h3>💰 Treasury Overview</h3>
+                        <button class="close" onclick="closeModal()">✕</button>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                        <div class="stat-card">
+                            <div class="label">Total Supply</div>
+                            <div class="value">${totalSupply.toLocaleString()} LUM</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="label">Circulating</div>
+                            <div class="value">${circulating.toLocaleString()} LUM</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="label">Treasury Balance</div>
+                            <div class="value">${(w.balance || 0).toFixed(2)} LUM</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="label">Staked</div>
+                            <div class="value">${(w.staked || 0).toFixed(2)} LUM</div>
+                        </div>
+                    </div>
+                `);
+            }
+        }
+
+        function showProposalModal() {
+            showModal(`
+                <div class="modal-header">
+                    <h3>📝 Create Governance Proposal</h3>
+                    <button class="close" onclick="closeModal()">✕</button>
+                </div>
+                <form onsubmit="handleProposal(event)">
+                    <div class="input-group">
+                        <label>Title</label>
+                        <input type="text" id="proposalTitle" placeholder="Proposal title" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Description</label>
+                        <textarea id="proposalDesc" rows="4" placeholder="Describe your proposal" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Submit Proposal</button>
+                </form>
+            `);
+        }
+
+        function handleProposal(e) {
+            e.preventDefault();
+            const title = document.getElementById('proposalTitle').value;
+            const desc = document.getElementById('proposalDesc').value;
+
+            const proposals = storageGet('proposals') || [];
+            proposals.push({
+                id: proposals.length + 1,
+                title,
+                description: desc,
+                status: 'active',
+                for: Math.floor(Math.random() * 1000) + 100,
+                against: Math.floor(Math.random() * 500),
+                endsIn: Math.floor(Math.random() * 48) + 12 + 'h',
+                createdAt: new Date().toISOString()
+            });
+            storageSet('proposals', proposals);
+
+            closeModal();
+            showToast('Proposal submitted successfully!', 'success');
+            loadGovernanceData();
+        }
+
+        function loadGovernanceData() {
+            const proposals = storageGet('proposals') || [];
+            document.getElementById('govProposals').textContent = proposals.length;
+
+            const totalVotes = proposals.reduce((sum, p) => sum + p.for + p.against, 0);
+            document.getElementById('govVoters').textContent = totalVotes || 0;
+
+            const tbody = document.getElementById('governanceList');
+            if (proposals.length === 0) {
+                tbody.innerHTML =
+                    `<tr><td colspan="6" class="text-center text-muted" style="padding:24px;">No active proposals</td></tr>`;
+            } else {
+                tbody.innerHTML = proposals.map(p => `
+                    <tr>
+                        <td>#${p.id}</td>
+                        <td>${p.title}</td>
+                        <td><span class="badge badge-primary">${p.status}</span></td>
+                        <td>${p.for}</td>
+                        <td>${p.against}</td>
+                        <td>${p.endsIn}</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // ============================================
+        // PROFILE FUNCTIONS
+        // ============================================
+        function updateProfile(e) {
+            e.preventDefault();
+            const name = document.getElementById('profileName').value;
+            const email = document.getElementById('profileEmail').value;
+            const currentPw = document.getElementById('profileCurrentPw').value;
+            const newPw = document.getElementById('profileNewPw').value;
+
+            if (AppState.user) {
+                const users = storageGet('users') || [];
+                const userIndex = users.findIndex(u => u.id === AppState.user.id);
+
+                if (userIndex !== -1) {
+                    users[userIndex].name = name;
+                    users[userIndex].email = email;
+
+                    if (currentPw && newPw) {
+                        if (users[userIndex].password === currentPw) {
+                            users[userIndex].password = newPw;
+                        } else {
+                            showToast('Current password is incorrect', 'error');
+                            return;
+                        }
+                    }
+
+                    storageSet('users', users);
+                    AppState.user = users[userIndex];
+                    storageSet('user', AppState.user);
+                    updateUserUI();
+                    showToast('Profile updated successfully!', 'success');
+                }
+            }
+        }
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        function init() {
+            // Load theme
+            const savedTheme = storageGet('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.querySelector('.theme-toggle').textContent = savedTheme === 'light' ? '🌙' : '☀️';
+            AppState.theme = savedTheme;
+
+            // Load validators
+            const savedValidators = storageGet('validators');
+            if (savedValidators) AppState.validators = savedValidators;
+
+            // Initialize wallet
+            initWallet();
+
+            // Check auth
+            const authenticated = initAuth();
+
+            // Load governance
+            loadGovernanceData();
+
+            // Add welcome log
+            const logs = storageGet('logs') || [];
+            logs.push({
+                time: new Date().toISOString(),
+                event: 'System started',
+                user: AppState.user?.name || 'system',
+                status: 'OK'
+            });
+            storageSet('logs', logs.slice(-100));
+
+            console.log('⚡ Lumion Platform initialized');
+            console.log('📊 State:', AppState);
+
+            if (authenticated) {
+                showToast('Welcome to Lumion!', 'success');
+            }
+        }
+
+        // Start the application
+        document.addEventListener('DOMContentLoaded', init);
+
+        // Expose functions globally
+        window.navigate = navigate;
+        window.toggleSidebar = toggleSidebar;
+        window.toggleTheme = toggleTheme;
+        window.handleLogin = handleLogin;
+        window.handleRegister = handleRegister;
+        window.handleRecover = handleRecover;
+        window.handleLogout = handleLogout;
+        window.showAuth = showAuth;
+        window.showToast = showToast;
+        window.showModal = showModal;
+        window.closeModal = closeModal;
+        window.showSendModal = showSendModal;
+        window.handleSend = handleSend;
+        window.showReceiveModal = showReceiveModal;
+        window.copyAddress = copyAddress;
+        window.showStakeModal = showStakeModal;
+        window.handleStake = handleStake;
+        window.showUnstakeModal = showUnstakeModal;
+        window.handleUnstake = handleUnstake;
+        window.searchExplorer = searchExplorer;
+        window.showAdminModal = showAdminModal;
+        window.showProposalModal = showProposalModal;
+        window.handleProposal = handleProposal;
+        window.updateProfile = updateProfile;
+        window.initWallet = initWallet;
+        window.generateWallet = generateWallet;
+        window.generateQR = generateQR;
+        window.loadDashboardData = loadDashboardData;
+        window.loadExplorerData = loadExplorerData;
+        window.loadStakingData = loadStakingData;
+        window.loadValidatorsData = loadValidatorsData;
+        window.loadAdminData = loadAdminData;
+        window.loadGovernanceData = loadGovernanceData;
+    </script>
+</body>
+</html>
